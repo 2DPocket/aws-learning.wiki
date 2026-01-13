@@ -18,9 +18,3 @@ A typical CI/CD pipeline in AWS involves the following stages:
 4. **Approval (Optional)**: A manual approval step can be inserted before deploying to production to ensure only approved changes go live.
 5. **Deployment**: AWS CodeDeploy (or other services like AWS Elastic Beanstalk, Amazon ECS, etc.) automates the deployment of the artifact to the production environment.
 6. **Monitoring**: Post-deployment, operational teams use tools like Amazon CloudWatch to monitor the application's performance and logs.
-
----
-
-この構成をベースに、先ほど解説した「料理の例え」などを組み合わせて学習を進めると、より理解が深まるはずです。
-
-さらに具体的な設定方法（たとえば **GitHubとAWSを連携させる手順** など）について詳しく知りたい場合は、いつでもお知らせください！
