@@ -1,7 +1,5 @@
-## ドキュメント
-- [AWS Lambda のドキュメント](https://docs.aws.amazon.com/ja_jp/lambda/)
-
-
+## AWS Lambda
+[[AWS Lambda]]
 
 ## 開発全般
 ### CI/CD
