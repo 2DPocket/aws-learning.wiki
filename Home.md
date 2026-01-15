@@ -1,6 +1,9 @@
 ## AWS Lambda
 [[AWS Lambda]]
 
+## AWS DynamoDB
+[[AWS DynamoDB]]
+
 ## 開発全般
 ### CI/CD
 - [[Use a CI CD pipeline to deploy applications on AWS.]]
