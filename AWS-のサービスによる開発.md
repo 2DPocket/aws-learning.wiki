@@ -7,4 +7,4 @@
 - [[密結合されたコンポーネントと疎結合されたコンポーネントの違い]]
     - [[REL04‐BP02「Implement loosely coupled dependencies」]]
     - [[Loosely Coupled Scenarios]]
-
+    - [[Tightly Coupled Scenarios]]
