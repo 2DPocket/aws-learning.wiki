@@ -1,5 +1,8 @@
 - [[AWS のサービスによる開発]]
 
+# AWS サービス
+- [[AWS Simple Queue Service (SQS)]]
+
 # 試験ガイド
 - [日本語版](https://d1.awsstatic.com/onedam/marketing-channels/website/aws/ja_JP/certification/approved/pdfs/docs-dev-associate/AWS-Certified-Developer-Associate_Exam-Guide.pdf)
 - [英語版](https://docs.aws.amazon.com/aws-certification/latest/examguides/developer-associate-02.html)
