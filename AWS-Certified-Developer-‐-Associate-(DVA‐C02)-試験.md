@@ -2,6 +2,7 @@
 
 # AWS サービス
 - [[AWS Simple Queue Service (SQS)]]
+- [[AWS CloudWatch]]
 
 # 試験ガイド
 - [日本語版](https://d1.awsstatic.com/onedam/marketing-channels/website/aws/ja_JP/certification/approved/pdfs/docs-dev-associate/AWS-Certified-Developer-Associate_Exam-Guide.pdf)
