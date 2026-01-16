@@ -9,3 +9,4 @@
     - [[Loosely Coupled Scenarios]]
     - [[Tightly Coupled Scenarios]]
     - [[AWS Well‐Architected Framework Design Principlesの解説]]
+- [[同期パターンと非同期パターンの違い]]
