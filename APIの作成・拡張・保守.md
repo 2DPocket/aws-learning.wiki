@@ -1,3 +1,5 @@
+API の作成、拡張、保守 (レスポンス/リクエストの変換、検証ルールの適用、ステータスコードのオーバーライドなど) 
+
 # 解説その１
 
 ### AWS Certified Developer - Associate (DVA-C02) 試験対策: Create, extend, and maintain APIsの解説（2026年最新版）
