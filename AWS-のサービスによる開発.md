@@ -11,3 +11,4 @@
     - [[AWS Well‐Architected Framework Design Principlesの解説]]
 - [[同期パターンと非同期パターンの違い]]
 - [[フォールトトレラントな設計パターン]]
+- [[APIの作成・拡張・保守]]
