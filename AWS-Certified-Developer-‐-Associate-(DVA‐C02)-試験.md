@@ -1,6 +1,7 @@
 - [[AWS のサービスによる開発]]
 
 # AWS サービス
+- [[AWS API Gateway]]
 - [[AWS Simple Queue Service (SQS)]]
 - [[AWS CloudWatch]]
 - [[AWS X‐Ray]]
