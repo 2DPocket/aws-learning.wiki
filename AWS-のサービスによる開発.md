@@ -5,4 +5,8 @@
 - [[ステートレスとステートフル]]
     - [[ステートレスとステートフル　その２]]
 - [[密結合されたコンポーネントと疎結合されたコンポーネントの違い]]
-
+    - [[REL04‐BP02「Implement loosely coupled dependencies」]]
+    - [[Loosely Coupled Scenarios]]
+    - [[Tightly Coupled Scenarios]]
+    - [[AWS Well‐Architected Framework Design Principlesの解説]]
+- [[同期パターンと非同期パターンの違い]]
