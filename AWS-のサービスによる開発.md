@@ -20,4 +20,5 @@
 - [[API と AWS SDK を使用した AWS のサービスとやり取りするためのコードの 作成]]
 - [[メッセージングサービスを使用するためのコードの作成]]
 - Use Amazon Q Developer to assist with development
+- [[Amazon EventBridge によるイベント駆動型パターンの実装]]
 
