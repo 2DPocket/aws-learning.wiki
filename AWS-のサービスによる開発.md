@@ -21,4 +21,5 @@
 - [[メッセージングサービスを使用するためのコードの作成]]
 - Use Amazon Q Developer to assist with development
 - [[Amazon EventBridge によるイベント駆動型パターンの実装]]
+- [[サードパーティサービス連携におけるレジリエンス（回復力）の実装]]
 
