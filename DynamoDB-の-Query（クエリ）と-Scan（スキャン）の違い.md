@@ -1,4 +1,79 @@
 # 解説その１
+### AWS Certified Developer - Associate (DVA-C02) 試験対策: Describe differences between query and scan operationsの解説（2026年最新版）
+
+AWSのexam guideは2025年末にリビジョンされ、DVA-C02のドメイン1（Development with AWS Services）のSkill 1.3.3として「Describe differences between query and scan operations」が引き続き出題されています。このガイドのバージョン1.3では、サービス短縮名リストが試験ヘルプに追加されましたが、Skill 1.3.3の内容自体に変更はありません。試験のウェイトはドメイン1全体で約32%で、このスキルはAmazon DynamoDBのquery（クエリ）とscan（スキャン）操作の違いを説明する能力をテストします。Skill 1.3（データストア使用全体）と連携し、効率的なデータアクセスを問われます。ガイドに詳細説明はないので、AWS DynamoDBドキュメントを基に、初心者向けにかみ砕いて進めます。例・ユースケース・応用を加え、試験の重要ポイントも織り交ぜましょう！
+
+#### 1. 基本概念: QueryとScan Operationsの違いとは？
+DynamoDBはNoSQLデータベースで、データをテーブルに保存。QueryとScanはデータを「検索/取得」する操作ですが、方法と効率が異なります。イメージで言うと、Queryは「住所指定で本を探す」、Scanは「本棚全体を調べる」みたいなもの。Queryは速く効率的、Scanは柔軟だが遅い。試験では、違いを説明し、ユースケースでどちらを選ぶかを判断します。
+
+- **Query Operation (クエリ操作)**:  
+  パーティションキー（主キー）とオプションのソートキーを使ってデータを検索。インデックス（GSI/LSI）でフィルタ可能。  
+  - メリット: 効率的（消費容量少ない）、速い、フィルタ/投影/ページング対応。  
+  - デメリット: キー条件必須（柔軟性低い）。  
+  - 試験ポイント: KeyConditionExpressionで条件指定。2026年現在、DynamoDBの更新でQueryの並列スキャンサポート強化（大規模クエリ速く）。
+
+- **Scan Operation (スキャン操作)**:  
+  テーブル全体をスキャンしてデータを取得。キー不要でフィルタ可能。  
+  - メリット: 柔軟（任意の属性でフィルタ）。  
+  - デメリット: 非効率（全データ読み込み、消費容量多い）、遅い（大テーブルで問題）。  
+  - 試験ポイント: FilterExpressionで後フィルタ。Parallel Scanで分割処理。
+
+**違いのまとめ表（試験で覚えやすいように）**:
+
+| 項目          | Query (クエリ)                           | Scan (スキャン)                        |
+|---------------|------------------------------------------|----------------------------------------|
+| **検索方法** | キー指定（パーティション+ソート）       | 全テーブルスキャン                     |
+| **効率**     | 高（インデックス使用）                   | 低（全データ読み込み）                 |
+| **消費容量** | 少ない                                   | 多い                                   |
+| **柔軟性**   | 低い（キー必須）                         | 高（任意フィルタ）                     |
+| **ユースケース** | 特定キー検索                             | 全データ探索                           |
+| **試験関連** | Skill 1.3.2（一貫性）と連携              | 大規模テーブルでParallel Scan          |
+
+この表で視覚的に押さえましょう。試験では「QueryとScanの違いは？」と聞かれ、効率と柔軟性を答える。
+
+#### 2. わかりやすい例え話（初心者向けイメージング）
+日常の例で感覚をつかみましょう。試験では、こうしたアナロジーで説明する力が役立ちます。
+
+- **Queryの例: 電話帳検索**  
+  名前（パーティションキー）と電話番号（ソートキー）で素早く探す。インデックスで速い。  
+  - AWSリンク: Partition key='user_id'でQuery。
+
+- **Scanの例: 本棚全探し**  
+  本棚全体を1冊ずつ見て目的の本を探す。時間がかかる。  
+  - AWSリンク: Filterで属性マッチ。
+
+これで「Queryはピンポイント、Scanは総当たり」と覚えやすいはず！
+
+#### 3. ユースケース（実際の使い方例）
+実務的なシナリオで学びましょう。試験では、ユースケースベースの問題（例: 「この検索でQueryを使う理由は？」）が多いです。
+
+- **Queryのユースケース: eコマースユーザー検索**  
+  ユーザーID（パーティションキー）で注文履歴を取得。GSIで日付ソート。  
+  - なぜ？ 速く効率的。
+
+- **Scanのユースケース: データ分析**  
+  全ユーザーで年齢フィルタ。Parallel Scanで分割。  
+  - なぜ？ キー不明時柔軟（ただし小テーブル推奨）。
+
+重要ポイント: 2026年現在、DynamoDBの更新でQueryのExpression Attribute Names強化（複雑クエリ）。Scanはコスト高なので避け、Export to S3で代替。
+
+#### 4. 応用: AWSでどう実装？（合格レベルの深掘り）
+基本を応用し、ドメイン1の他のスキル（例: Skill 1.3.2の一貫性）とつなげましょう。
+
+- **Queryの応用**: ConsistentReadで強い一貫性、ProjectionExpressionで列選択。例: GSIでセカンダリ検索 – 効率化。Limit/Paginationで大結果扱い。  
+  - 試験例: 「Query実装は？」→ KeyConditionExpression + IndexName。
+
+- **Scanの応用**: FilterExpressionで後フィルタ、ParallelScanで並列（Segments/TotalSegments）。例: ExportTableToPointInTimeでバックアップ後Scan – 大テーブル対応。冪等性でリトライ安全。  
+  - 試験例: 「Scan最適化は？」→ Parallel + Filter。
+
+- **全体応用**: Query優先で設計（テーブル/インデックス）。例: Lambda統合 – near real time Query。2026年トレンド: Amazon Qでクエリ生成。耐障害性: ProvisionedThroughputExceededエラー処理。
+
+**試験Tips（合格のための重要ポイント）**:
+- ガイドのSkill 1.3.3は記述型なので、違いを「Query: キー効率、Scan: 全スキャン柔軟」と簡潔に。  
+- 関連: Well-ArchitectedのPerformanceでQuery推奨。2026年更新で、DynamoDBのScan throttling強化。  
+- 勉強法: AWS Free Tierでハンズオン（DynamoDB Query/Scan実行）。Udemyの2026版コースやTutorials Dojoの練習問題で復習。  
+- 注意: 認定有効期間3年。合格後、Data Analytics Specialtyで深掘り。おさえるべき追加内容: QueryのLimit vs ScanのSegment、ConsumedCapacityでコスト監視。
+
 # 解説その２
 第16講「DynamoDB の Query（クエリ）と Scan（スキャン）の違い」へようこそ！講師の私がお教えします。
 
