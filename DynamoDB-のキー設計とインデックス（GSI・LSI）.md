@@ -1,4 +1,80 @@
 # 解説その１
+### AWS Certified Developer - Associate (DVA-C02) 試験対策: Define Amazon DynamoDB keys and indexingの解説（2026年最新版）
+
+AWSのexam guideは2025年末にリビジョンされ、DVA-C02のドメイン1（Development with AWS Services）のSkill 1.3.4として「Define Amazon DynamoDB keys and indexing」が引き続き出題されています。このガイドのバージョン1.3では、サービス短縮名リストが試験ヘルプに追加されましたが、Skill 1.3.4の内容自体に変更はありません。試験のウェイトはドメイン1全体で約32%で、このスキルはAmazon DynamoDBのkeys（キー）とindexing（インデックス）を定義する能力をテストします。Skill 1.3.1（partition key）やSkill 1.3.3（query/scan）と連携して問われます。ガイドに詳細説明はないので、AWS DynamoDBドキュメントを基に、初心者向けにかみ砕いて進めます。例・ユースケース・応用を加え、試験の重要ポイントも織り交ぜましょう！
+
+#### 1. 基本概念: Amazon DynamoDB keys and indexingとは？
+DynamoDBはNoSQLデータベースで、データをテーブルに保存。keys（キー）はデータを一意に識別/分散するもので、indexing（インデックス）はクエリ効率を上げる仕組みです。イメージで言うと、keysは「住所ラベル」、indexingは「追加の住所索引簿」みたいなもの。良い設計で速くスケールします。試験では、定義を説明し、選び方を答えます。
+
+- **Keys (キー)**:  
+  - **Primary Key (プライマリキー)**: テーブル作成時に必須。各アイテムを一意に識別。2種類:  
+    - **Simple Primary Key (シンプルプライマリキー)**: Partition Key（パーティションキー）のみ。データ分散に使う（ハッシュでパーティション決定）。  
+    - **Composite Primary Key (複合プライマリキー)**: Partition Key + Sort Key（ソートキー）。同じパーティション内でソート可能（例: ユーザーID + タイムスタンプ）。  
+  - 試験ポイント: Partition Keyで分散、Sort Keyで範囲クエリ。2026年現在、DynamoDBの更新でキー設計の自動提案（Amazon Q Developer）強化。
+
+- **Indexing (インデックス)**:  
+  - **Local Secondary Index (LSI: ローカルセカンダリインデックス)**: 同じPartition Key、異なるSort Keyでインデックス。テーブル作成時のみ設定、削除不可。  
+  - **Global Secondary Index (GSI: グローバルセカンダリインデックス)**: 異なるPartition/Sort Keyでインデックス。いつでも追加/削除可能、別容量消費。  
+  - 試験ポイント: LSIはテーブル容量共有、GSIは独立（投影属性: All/Keys Only/Include）。
+
+**まとめ表（試験で覚えやすいように）**:
+
+| 項目                  | 説明のポイント                           | 特徴/制限                              |
+|-----------------------|------------------------------------------|----------------------------------------|
+| **Partition Key**    | データ分散（ハッシュ）                   | 高カーディナリティ推奨                 |
+| **Sort Key**         | 範囲クエリ/ソート                        | Composite時必須                        |
+| **LSI**              | 同じPartition、別Sort                    | 作成時のみ、テーブル共有               |
+| **GSI**              | 別Partition/Sort                         | いつでも追加、独立容量                 |
+| **試験関連**         | Skill 1.3.3（query）と連携               | GSIで柔軟クエリ                       |
+
+この表で視覚的に押さえましょう。試験では「LSIとGSIの違いは？」と聞かれ、柔軟性とタイミングを答える。
+
+#### 2. わかりやすい例え話（初心者向けイメージング）
+日常の例で感覚をつかみましょう。試験では、こうしたアナロジーで説明する力が役立ちます。
+
+- **Keysの例: 住所システム**  
+  Partition Keyは「市」（分散）、Sort Keyは「番地」（市内ソート）。シンプルは市だけ、複合は市+番地。  
+  - AWSリンク: user_id (partition) + order_date (sort)。
+
+- **Indexingの例: 電話帳の索引**  
+  LSIは同じ市内の別索引（電話番号順）、GSIは全国別索引（職業順）。LSIは本（テーブル）作成時固定、GSIは後付け。  
+  - AWSリンク: GSIでemail (partition) でユーザー検索。
+
+これで「keysは住所、indexingは追加索引」と覚えやすいはず！
+
+#### 3. ユースケース（実際の使い方例）
+実務的なシナリオで学びましょう。試験では、ユースケースベースの問題（例: 「このインデックスを選ぶ理由は？」）が多いです。
+
+- **Keysのユースケース: ブログ投稿テーブル**  
+  Partition Key: blog_id (分散)、Sort Key: post_date (日付ソート)。複合で日付範囲クエリ可能。  
+  - なぜ？ 効率検索。
+
+- **LSIのユースケース: 注文テーブル**  
+  Partition Key: customer_id、LSI Sort Key: order_status (statusソート)。  
+  - なぜ？ 同じ顧客のstatus別クエリ（作成時固定）。
+
+- **GSIのユースケース: ユーザー認証テーブル**  
+  Partition Key: user_id、GSI Partition: email (email検索)。  
+  - なぜ？ 後から追加、独立スケール。
+
+重要ポイント: 2026年現在、DynamoDBの更新でGSIのAuto Scaling強化（容量自動調整）。LSI上限5個/テーブル、GSI上限20個。
+
+#### 4. 応用: AWSでどう実装？（合格レベルの深掘り）
+基本を応用し、ドメイン1の他のスキル（例: Skill 1.3.3のquery）とつなげましょう。
+
+- **Keysの応用**: High-cardinality設計（UUID+timestamp）、Write Shardingで分散。例: Queryでpartition+sort範囲 – 効率化。  
+  - 試験例: 「キー定義は？」→ Table creation with KeySchema。
+
+- **Indexingの応用**: ProjectionAttributesでデータ削減、GSI Sparse Indexでnull除外。例: LSI/GSI組み合わせ – 多角クエリ。冪等性でwrite安全。  
+  - 試験例: 「インデックス定義は？」→ GlobalSecondaryIndexes in table。
+
+- **全体応用**: On-Demandモードで自動スケール。例: Lambda統合 – GSIでリアルタイムクエリ。2026年トレンド: Amazon Qでインデックス提案。耐障害性: GSIで冗長アクセス。
+
+**試験Tips（合格のための重要ポイント）**:
+- ガイドのSkill 1.3.4は定義型なので、「keys: primary分散/ソート、indexing: LSI固定/GSI柔軟」と簡潔に。  
+- 関連: Well-ArchitectedのPerformanceでインデックス推奨。2026年更新で、DynamoDBのGSI Projection強化。  
+- 勉強法: AWS Free Tierでハンズオン（テーブル+インデックス作成）。Udemyの2026版コースやTutorials Dojoの練習問題で復習。  
+- 注意: 認定有効期間3年。合格後、Database Specialtyで深掘り。おさえるべき追加内容: Key Types (String/Number/Binary)、GSI Throttling独立。
 
 # 解説その２
 今回のテーマ **Skill 1.3.4** は、DynamoDB 設計において最も「テストに出る」と言っても過言ではない、最重要セクションです。これまで学んだ「分散」や「検索」を支える骨組みについて解説します。
