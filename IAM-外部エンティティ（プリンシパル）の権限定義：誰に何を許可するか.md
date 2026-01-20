@@ -1,6 +1,77 @@
 Skill 2.1.6
 
 # 解説その１
+### AWS Certified Developer - Associate (DVA-C02) 試験対策: Define permissions for IAM principalsの解説（2026年最新版）
+
+AWSのexam guideは2025年末にリビジョンされ、DVA-C02のドメイン2（Security, Authentication, and Authorization）のSkill 2.1.6として「Define permissions for IAM principals」が引き続き出題されています。このガイドのバージョン1.3では、サービス短縮名リストが試験ヘルプに追加されましたが、Skill 2.1.6の内容自体に変更はありません。試験のウェイトはドメイン2全体で約20%で、このスキルはIAM principals（プリンシパル: User, Group, Roleなど）にpermissions（権限）を定義する能力をテストします。主にIAMポリシーでAllow/Denyを指定し、Skill 2.1.5（assume role）やSkill 2.1.4（authenticated calls）と連携して問われます。ガイドに詳細説明はないので、AWS IAMドキュメントを基に、初心者向けにかみ砕いて進めます。例・ユースケース・応用を加え、試験の重要ポイントも織り交ぜましょう！
+
+#### 1. 基本概念: Define permissions for IAM principalsとは？
+IAM principalsとは、AWSで認証されたエンティティ（User: ユーザー, Group: グループ, Role: ロール）。define permissions（権限定義）とは、ポリシー（JSONドキュメント）で何を許可/拒否するかを指定すること。ポリシーはEffect (Allow/Deny), Action (s3:GetObjectなど), Resource (ARN), Condition (条件)で構成。最小権限原則（least privilege）が鍵で、過剰権限を避けます。イメージで言うと、principalsを「人/役割」に、permissionsを「鍵の範囲（部屋AだけOK）」を定義するようなもの。試験では、ポリシー作成とアタッチ方法を説明します。
+
+- **IAM Principals**:  
+  - **User**: 個別ユーザー（アクセスキー/MFA）。  
+  - **Group**: ユーザー集合（ポリシー一括）。  
+  - **Role**: 一時役割（assumeで使用）。  
+  - 試験ポイント: principalsにポリシーアタッチ（attach-policy）。2026年現在、IAMの更新でPolicy SimulatorがAI強化（ポリシー効果シミュレート）。
+
+- **Permissions Definition (権限定義)**:  
+  - Identity-Based Policies: principalsに直接アタッチ。  
+  - Resource-Based Policies: リソース（S3バケットなど）に設定。  
+  - 試験ポイント: JSONポリシーでSid/Effect/Action/Resource/Condition指定。
+
+**まとめ表（試験で覚えやすいように）**:
+
+| Principals    | 説明のポイント                           | Permissions定義例                      |
+|---------------|------------------------------------------|----------------------------------------|
+| **User**     | 個別認証                                 | Attach policy to user                  |
+| **Group**    | グループ権限                             | Policy for read-only access            |
+| **Role**     | 一時権限                                 | Assume role with S3 full access        |
+| **ポリシー** | Allow/Deny定義                           | {"Effect": "Allow", "Action": "s3:*"}  |
+
+この表で視覚的に押さえましょう。試験では「IAM principalsにpermissionsを定義するには？」と聞かれ、ポリシーJSON + アタッチを答える。
+
+#### 2. わかりやすい例え話（初心者向けイメージング）
+日常の例で感覚をつかみましょう。試験では、こうしたアナロジーで説明する力が役立ちます。
+
+- **Permissions定義の例: オフィスの鍵管理**  
+  Principalsは社員（User）/部署（Group）/臨時スタッフ（Role）。permissions定義は鍵の範囲指定（部署Aだけ入室Allow）。ポリシーはルール書（JSON: "Allow entry to room A"）。  
+  - AWSリンク: IAMポリシーでS3 read-only定義、アタッチ。
+
+これで「principalsは人、permissionsは鍵範囲」と覚えやすいはず！
+
+#### 3. ユースケース（実際の使い方例）
+実務的なシナリオで学びましょう。試験では、ユースケースベースの問題（例: 「このprincipalsにpermissionsを定義するには？」）が多いです。
+
+- **Userのユースケース: 開発者アクセス**  
+  IAM UserにS3 readポリシー定義/アタッチ。  
+  - なぜ？ 個別制御。
+
+- **Groupのユースケース: チーム権限**  
+  Admin GroupにEC2 full accessポリシー定義、一括アタッチ。  
+  - なぜ？ 管理容易。
+
+- **Roleのユースケース: Lambda実行**  
+  Lambda RoleにDynamoDB write permissions定義。  
+  - なぜ？ 一時/セキュア。
+
+重要ポイント: 2026年現在、IAMの更新でZero Trustポリシー強化（連続評価）。Conditionでip/mfa制限。
+
+#### 4. 応用: AWSでどう実装？（合格レベルの深掘り）
+基本を応用し、ドメイン2の他のスキル（例: Skill 2.1.5のassume）とつなげましょう。
+
+- **User/Groupの応用**: Managed Policies (AWS管理: AmazonS3ReadOnlyAccess) + カスタム。例: Groupアタッチ – federatedユーザー割り当て。  
+  - 試験例: 「定義実装は？」→ aws iam attach-user-policy。
+
+- **Roleの応用**: AssumeRolePolicyDocumentでtrust、Attached Policiesでpermissions。例: Cross-account role – assume連携 + 最小権限。冪等性で安全。  
+  - 試験例: 「ロール定義は？」→ JSON Policy + create-role。
+
+- **ポリシーの応用**: Condition (aws:MultiFactorAuthPresent=true) でMFA必須、Session Policyで追加制限。例: SCP (Organizations) で組織レベル定義。2026年トレンド: Amazon Qでポリシー生成。耐障害性: Policy Versioningでロールバック。
+
+**試験Tips（合格のための重要ポイント）**:
+- ガイドのSkill 2.1.6は実践型なので、違いを「User: 個別, Group: 集合, Role: 一時」と簡潔に。  
+- 関連: Well-ArchitectedのSecurityで最小権限推奨。2026年更新で、IAMのAIポリシー最適化強化。  
+- 勉強法: AWS Free Tierでハンズオン（ポリシー作成/アタッチ）。Udemyの2026版コースやTutorials Dojoの練習問題で復習。  
+- 注意: 認定有効期間3年。合格後、Security Specialtyで深掘り。おさえるべき追加内容: Inline vs Managed Policy, Principal vs NotPrincipal。
 
 # 解説その２
 今回のテーマ **Skill 2.1.6** は、AWS セキュリティの「心臓部」です。IAM ユーザー、グループ、ロールといった **「プリンシパル（操作の主体）」** に対して、どのように権限を割り当てるかを学びます。試験（DVA-C02）では、JSON 形式のポリシーを読み解く力や、権限の優先順位（評価論理）が非常に重要になります。
