@@ -1,3 +1,4 @@
+Skill 2.1.7
 # 解説その１
 ### AWS Certified Developer - Associate (DVA-C02) 試験対策: Implement application-level authorization for fine-grained access controlの解説（2026年最新版）
 
