@@ -19,7 +19,7 @@
 - [[AWS のサービスを使用したデータストリーミングの処理]]
 - [[API と AWS SDK を使用した AWS のサービスとやり取りするためのコードの 作成]]
 - [[メッセージングサービスを使用するためのコードの作成]]
-- Use Amazon Q Developer to assist with development
+- [[Amazon Q Developer を活用した開発支援]]
 - [[Amazon EventBridge によるイベント駆動型パターンの実装]]
 - [[サードパーティサービス連携におけるレジリエンス（回復力）の実装]]
 
