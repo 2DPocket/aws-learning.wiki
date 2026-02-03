@@ -4,6 +4,9 @@
 ## AWS DynamoDB
 [[AWS DynamoDB]]
 
+## Simple Queue Service(SQS)
+[[Simple Queue Service(SQS)]]
+
 ## 開発全般
 ### マイクロサービス
 - [マイクロサービスにおけるデータ永続化の有効化](https://docs.aws.amazon.com/ja_jp/prescriptive-guidance/latest/modernization-data-persistence/welcome.html)
