@@ -12,8 +12,8 @@
 
 ## 開発全般
 ### マイクロサービス
+- [[マイクロサービス　Tips]]
 - [マイクロサービスにおけるデータ永続化の有効化](https://docs.aws.amazon.com/ja_jp/prescriptive-guidance/latest/modernization-data-persistence/welcome.html)
-
 ### CI/CD
 - [[Use a CI CD pipeline to deploy applications on AWS.]]
 - [[AWSでCI／CD]]
