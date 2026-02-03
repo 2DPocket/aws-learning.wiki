@@ -1,11 +1,14 @@
 ## AWS Lambda
 [[AWS Lambda]]
 
-## AWS DynamoDB
-[[AWS DynamoDB]]
+## Simple Notification Service (SNS)
+[[SNS＋SQS ファンアウト構成]]
 
 ## Simple Queue Service(SQS)
 [[Simple Queue Service(SQS)]]
+
+## AWS DynamoDB
+[[AWS DynamoDB]]
 
 ## 開発全般
 ### マイクロサービス
