@@ -5,3 +5,4 @@
 
 # Tips
 - [べき等性](https://aws.amazon.com/jp/builders-flash/202104/serverless-idempotency/)
+- [[Lambda クオーター一覧]]
