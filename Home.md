@@ -13,6 +13,9 @@
 ## Cognito
 [[Cognito]]
 
+## Security Token Service (STS)
+[[Security Token Service (STS)]]
+
 ## 開発全般
 ### マイクロサービス
 - [[マイクロサービス　Tips]]
