@@ -1,6 +1,9 @@
 ## Lambda
 [[Lambda]]
 
+## API Gateway
+[[API Gateway]]
+
 ## Simple Notification Service (SNS)
 [[SNS＋SQS ファンアウト構成]]
 
