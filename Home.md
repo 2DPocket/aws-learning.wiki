@@ -31,6 +31,9 @@
 ### CI/CD
 - [[Use a CI CD pipeline to deploy applications on AWS.]]
 - [[AWSでCI／CD]]
+### ツール
+[プロジェクトのチームで使えそうな API 検証ソフトを軽く比べてみる](https://qiita.com/waigoma/items/e149d4f33cb575c27373)
+
 
 ## AWS Certified Developer - Associate (DVA-C02) 試験
 - [[AWS Certified Developer ‐ Associate (DVA‐C02) 試験]]
