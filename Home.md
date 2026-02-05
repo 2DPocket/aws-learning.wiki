@@ -10,8 +10,8 @@
 ## Simple Queue Service(SQS)
 [[Simple Queue Service(SQS)]]
 
-## AWS DynamoDB
-[[AWS DynamoDB]]
+## DynamoDB
+[[DynamoDB]]
 
 ## Cognito
 [[Cognito]]
