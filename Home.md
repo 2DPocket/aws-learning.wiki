@@ -1,3 +1,6 @@
+## IAM
+[[IAM]]
+
 ## AWS Lambda
 [[AWS Lambda]]
 
