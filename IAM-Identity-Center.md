@@ -1,0 +1,1 @@
+- [AWS IAM Identity Centerとは？～概要と実装の方法を解説～](https://www.ashisuto.co.jp/db_blog/article/aws-iam-identity-center.html)
