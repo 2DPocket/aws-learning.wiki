@@ -1,6 +1,3 @@
-## IAM
-[[IAM]]
-
 ## Lambda
 [[Lambda]]
 
@@ -13,11 +10,17 @@
 ## DynamoDB
 [[DynamoDB]]
 
+## IAM
+[[IAM]]
+
 ## Cognito
 [[Cognito]]
 
 ## Security Token Service (STS)
 [[Security Token Service (STS)]]
+
+## IAM Identity Center
+[[IAM Identity Center]]
 
 ## 開発全般
 ### マイクロサービス
