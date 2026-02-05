@@ -1,1 +1,2 @@
-[IAMユーザー、ポリシーまとめ](https://qiita.com/takmot/items/b731ee7688153ed602e5)
+- [IAMユーザー、ポリシーまとめ](https://qiita.com/takmot/items/b731ee7688153ed602e5)
+- [[アイデンティティ、プリンシパル、実行者]]
