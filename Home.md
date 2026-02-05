@@ -23,6 +23,8 @@
 [[IAM Identity Center]]
 
 ## 開発全般
+### セキュリティ
+- [[セキュリティ　基本]]
 ### マイクロサービス
 - [[マイクロサービス　Tips]]
 - [マイクロサービスにおけるデータ永続化の有効化](https://docs.aws.amazon.com/ja_jp/prescriptive-guidance/latest/modernization-data-persistence/welcome.html)
