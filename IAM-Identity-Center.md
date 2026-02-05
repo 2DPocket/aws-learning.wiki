@@ -1,1 +1,2 @@
 - [AWS IAM Identity Centerとは？～概要と実装の方法を解説～](https://www.ashisuto.co.jp/db_blog/article/aws-iam-identity-center.html)
+- [IAM Identity Centerを使って複数アカウント管理する。（その１：IAM Identity Centerでのログイン）](https://qiita.com/sakai00kou/items/086a12caa69a78c18f61)
