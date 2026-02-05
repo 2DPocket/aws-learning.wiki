@@ -1,8 +1,8 @@
 ## IAM
 [[IAM]]
 
-## AWS Lambda
-[[AWS Lambda]]
+## Lambda
+[[Lambda]]
 
 ## Simple Notification Service (SNS)
 [[SNS＋SQS ファンアウト構成]]
