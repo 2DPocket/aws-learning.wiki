@@ -5,6 +5,7 @@
 
 # ユーザー プール
 - [[Amazon CognitoのLambdaトリガー]]
+- [[CognitoのユーザープールのLambdaトリガー移行]]
 
 # ID プール
 - [[ID プール]]
