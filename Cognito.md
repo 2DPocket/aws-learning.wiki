@@ -10,4 +10,4 @@
 # ID プール
 - [[ID プール]]
 - [AWS CLIで動かして学ぶCognito IDプールを利用したAWSの一時クレデンシャルキー発行](https://dev.classmethod.jp/articles/get-aws-temporary-security-credentials-with-cognito-id-pool-by-aws-cli/)
-    - 認証ユーザー / ゲストユーザー(未認証)
+    - 認証ユーザー / ゲストユーザー(未認証)について書かれている
