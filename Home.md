@@ -13,6 +13,12 @@
 ## DynamoDB
 [[DynamoDB]]
 
+## CloudWatch
+[[CloudWatch]]
+
+## X‐Ray
+[[X‐Ray]]
+
 ## IAM
 [[IAM]]
 
