@@ -28,6 +28,9 @@
 ## Security Token Service (STS)
 [[Security Token Service (STS)]]
 
+## Verified Permissions
+[[Verified Permissions]]
+
 ## IAM Identity Center
 [[IAM Identity Center]]
 
