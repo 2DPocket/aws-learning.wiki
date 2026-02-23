@@ -79,6 +79,9 @@ SSL/TLS通信（HTTPSなど）を行う際、以下のようなプロセスが�
 
 セキュリティ講師として、この記事の要点をさらに噛み砕いて解説します。この2つの違いを理解することは、SSL/TLS通信のトラブルシューティングにおいて極めて重要です。
 
+<img width="700" alt="image" src="https://github.com/user-attachments/assets/013c8759-abed-4fb2-bca6-e28caaf2e4fd" />
+
+
 ---
 
 ### 1. 本質的な役割の違い
