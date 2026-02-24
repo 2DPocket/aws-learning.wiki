@@ -13,6 +13,9 @@
 ## DynamoDB
 [[DynamoDB]]
 
+## S3
+[[s3]]
+
 ## CloudWatch
 [[CloudWatch]]
 
@@ -33,6 +36,9 @@
 
 ## IAM Identity Center
 [[IAM Identity Center]]
+
+## Key Management Service
+[[Key Management Service]]
 
 ## 開発全般
 ### セキュリティ
