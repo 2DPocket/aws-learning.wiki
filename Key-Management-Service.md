@@ -1,1 +1,2 @@
-- [SCS受験前に押さえたい！AWS KMS初心者向けハンズオン](SCS受験前に押さえたい！AWS KMS初心者向けハンズオン)
+- [[KMSの直接・エンベロープ暗号方式]]
+- [SCS受験前に押さえたい！AWS KMS初心者向けハンズオン](https://techblog.nhn-techorus.com/archives/19100?creative=&keyword=&matchtype=&network=x&device=c&gad_source=1&gad_campaignid=23478231798&gbraid=0AAAAA950kErU9gJjR-oGgtyiKCqHsc1YF&gclid=Cj0KCQiAtfXMBhDzARIsAJ0jp3C3lxX5D_iXgNFN2fW9GQkxyxhEKyUGb1Nfk_spqIOTnxsbC4zyqC8aAi7CEALw_wcB)
