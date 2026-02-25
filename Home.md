@@ -40,6 +40,9 @@
 ## Key Management Service
 [[Key Management Service]]
 
+## Certificate Manager
+[[Certificate Manager]]
+
 ## 開発全般
 ### セキュリティ
 - [[セキュリティ　基本]]
