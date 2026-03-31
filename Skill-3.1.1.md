@@ -233,3 +233,20 @@ AWS Lambda でコンテナイメージを使用する場合、非常に重要な
 - UpdateFunctionCode API: CI/CD パイプライン（CodePipeline など）では、ビルド後にこの API を呼び出して、新しいイメージの URI（またはダイジェスト）を Lambda に通知するステップが必要です 。
 
 - コンテナイメージの利点: ZIP 形式に比べて大きな依存関係（最大 10GB）を扱え、ローカル環境と同じ Docker イメージでテストできるため、環境差分によるバグを防ぎやすくなります 。
+
+# まとめ
+このスキルは「正しい場所にファイルを置かないと、デプロイがそもそも始まらない」という非常にシビアな領域です。試験では、**各サービスの「デフォルトの期待値」**が問われます。
+
+重点復習ポイント 💡
+
+今回の演習で見えてきた、復習すべき重要な「場所」のリストです：
+
+サービス | 必須ファイル/ディレクトリ | 配置場所（ルートからのパス）
+-- | -- | --
+CodeDeploy | appspec.yml | /appspec.yml
+Elastic Beanstalk | 設定ファイル | /.ebextensions/*.config
+Elastic Beanstalk | 起動コマンド | /Procfile
+CodeBuild | ビルド定義 | /buildspec.yml
+Lambda (Python) | ハンドラー指定 | folder.file.function (ドット区切り)
+Lambda Layer | Node.js用パス | /nodejs/node_modules/
+SAM (Layer) | レイヤー定義プロパティ | ContentUri (CodeUriではない)
